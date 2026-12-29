@@ -22,6 +22,7 @@
 ```text
 digital-employee-skills/
 ├── README.md
+├── LICENSE
 ├── .gitignore
 ├── digital-employee-discovery/          # 机会发现
 │   ├── SKILL.md
@@ -170,3 +171,7 @@ Codex 提示里常用 `$digital-employee-discovery` 这种写法。Claude Code �
 | 分不清该设岗、配工具还是改管理 | [设岗与优先级判断](digital-employee-discovery/references/decision.md) |
 | 对一个岗位还是多个岗位有分歧 | [跨行业分工案例](digital-employee-design/references/cases.md) |
 | 要访谈、写讨论稿、回放业务或准备客户沟通 | [工作模板](digital-employee-design/references/worksheets.md) |
+
+## 许可证
+
+本仓库采用 [CC BY 4.0](LICENSE) 许可，署名请使用 GitHub 用户名 cailish-0425。
