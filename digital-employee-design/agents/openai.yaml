@@ -1,0 +1,4 @@
+interface:
+  display_name: "数字员工岗位设计"
+  short_description: "从客户访谈和业务流程推导数字员工岗位、分工边界与试点验证方案"
+  default_prompt: "请用 $digital-employee-design 阅读这个项目的资料，先给我一页讨论稿，说明哪些工作值得交给数字员工、为什么这样分工、先拿什么案例验证。"
