@@ -1,11 +1,133 @@
 # 数字员工技能包
 
+这是一套给 AI 编程助手和对话助手用的 Agent Skill，用来判断一件业务该不该设「数字员工」、岗位怎么分工。仓库里有两个 Skill，可以单独用，也可以在同一段对话里接着用。全部是中文方法论文档，没有需要编译或安装的代码。
+
 **还在找方向，用「机会发现」；已经有一笔具体业务，想把责任分清楚，用「岗位设计」。** 两个 Skill 可以单独用，也可以在同一段对话里接着用。
 
 | 你现在想弄清楚什么 | 推荐使用 | 默认会拿到什么 |
 | --- | --- | --- |
 | 这个行业或这家企业能做哪些数字员工？客户漏了什么？先做哪个？ | [数字员工机会发现](digital-employee-discovery/SKILL.md) | 一份经营判断稿：行业与竞争、机会全景、优先级、哪些问题交给工具或管理解决、未来能往哪里延伸 |
 | 这件事谁跟到底？几个岗位怎么分？遇到例外找谁？怎么验证有用？ | [数字员工岗位设计](digital-employee-design/SKILL.md) | 一页分工讨论稿：岗位职责、交接与验收、备选分法、首个验证场景。需要时可进一步写客户方案 |
+
+## 适合谁
+
+- 在项目前期做调研、竞品对照或机会排序，想先看清「能做哪些、先做哪个」的人
+- 已经有访谈、流程或一笔具体业务，需要把责任、交接和验收说清楚的人
+- 使用 Codex、Claude Code，或其他支持 [Agent Skills](https://agentskills.io) 的助手，希望把上述方法装进日常对话的人
+
+这两个 Skill 面向经营判断和岗位设计。普通行业介绍、会议摘要、单项文案或纯技术选型，不必启动它们。
+
+## 目录结构
+
+```text
+digital-employee-skills/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── digital-employee-discovery/          # 机会发现
+│   ├── SKILL.md
+│   ├── agents/openai.yaml               # Codex 界面名称、简介和默认提示
+│   └── references/
+│       ├── scan.md                      # 行业与业务扫描表
+│       └── decision.md                  # 设岗与优先级判断
+└── digital-employee-design/             # 岗位设计
+    ├── SKILL.md
+    ├── agents/openai.yaml
+    └── references/
+        ├── cases.md                     # 跨行业分工案例
+        └── worksheets.md                # 工作模板
+```
+
+每个 Skill 都是一个独立目录，安装时要整目录复制，并保留 `SKILL.md`、`agents/` 和 `references/`。`SKILL.md` 里的 `name` 与目录名一致，调用时使用这个名称。
+
+## 安装
+
+先取得本仓库，再把两个 Skill 目录复制到所用工具会读取的位置。若目标位置已有同名目录，先核对版本再决定是否替换。
+
+```bash
+git clone https://github.com/cailish-0425/digital-employee-skills.git
+cd digital-employee-skills
+```
+
+下面路径里的 `~` 表示当前用户的主目录。复制完成后，新开一轮对话；若列表里还没有这两个 Skill，按该工具的说明重新加载或重启。
+
+### Codex
+
+当前官方文档给出的位置是：
+
+| 范围 | 路径 |
+| --- | --- |
+| 本机所有项目 | `~/.agents/skills/` |
+| 仅当前仓库 | 仓库内的 `.agents/skills/` |
+
+用户级安装示例：
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R digital-employee-discovery digital-employee-design ~/.agents/skills/
+```
+
+只在某一个仓库里使用时，把这两个目录放到该仓库的 `.agents/skills/` 下。
+
+部分官方页面仍写用户级目录为 `~/.codex/skills/`。若你使用的 Codex 版本从这里加载 Skill，也可以安装到：
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R digital-employee-discovery digital-employee-design ~/.codex/skills/
+```
+
+在 Codex CLI 或 IDE 扩展里，可以用 `/skills` 查看，或在提示里写 `$digital-employee-discovery`、`$digital-employee-design`。说明见 [Build skills](https://learn.chatgpt.com/docs/build-skills)。
+
+### Claude Code
+
+官方文档给出的位置是：
+
+| 范围 | 路径 |
+| --- | --- |
+| 本机所有项目 | `~/.claude/skills/` |
+| 仅当前仓库 | 仓库内的 `.claude/skills/` |
+
+用户级安装示例：
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R digital-employee-discovery digital-employee-design ~/.claude/skills/
+```
+
+只在某一个仓库里使用时，把这两个目录放到该仓库的 `.claude/skills/` 下并提交，便于一起使用这个仓库的人加载。调用时可输入 `/digital-employee-discovery` 或 `/digital-employee-design`。说明见 [Extend Claude with skills](https://code.claude.com/docs/en/skills)。
+
+### GitHub Copilot
+
+官方文档给出的位置是：
+
+| 范围 | 路径 |
+| --- | --- |
+| 本机所有项目 | `~/.copilot/skills/` 或 `~/.agents/skills/` |
+| 仅当前仓库 | `.github/skills/`、`.claude/skills/` 或 `.agents/skills/` |
+
+说明见 [Adding agent skills for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)。
+
+### Gemini CLI
+
+官方文档给出的位置是：
+
+| 范围 | 路径 |
+| --- | --- |
+| 本机所有项目 | `~/.gemini/skills/` 或 `~/.agents/skills/` |
+| 仅当前项目 | `.gemini/skills/` 或 `.agents/skills/` |
+
+说明见 [Managing Agent Skills](https://geminicli.com/docs/cli/using-agent-skills/)。
+
+如果同时使用多种工具，可以把两个 Skill 目录放到 `~/.agents/skills/`。上面列出的 Codex、GitHub Copilot 和 Gemini CLI 官方文档都写明会读取这一用户级目录。Claude Code 请仍按上一节放到 `~/.claude/skills/` 或项目内的 `.claude/skills/`。
+
+## 快速开始
+
+1. 按上一节把两个 Skill 安装到所用工具的目录。
+2. 新开一轮对话，确认工具已经列出 `digital-employee-discovery` 和 `digital-employee-design`。
+3. 还在找方向时，从下面「先找机会」的提示开始；已经选定一笔业务、要分清责任时，从「选一个方向，把分工说清楚」开始。
+4. 需要查漏、判断该不该设岗、对照分工案例或套用访谈模板时，打开「按需查阅」里的对应材料。
+
+Codex 提示里常用 `$digital-employee-discovery` 这种写法。Claude Code 里把开头换成 `/digital-employee-discovery` 或 `/digital-employee-design` 即可，后面的问题可以保持原句。
 
 ## 第一次用，直接复制下面的话
 
@@ -50,8 +172,6 @@
 | 对一个岗位还是多个岗位有分歧 | [跨行业分工案例](digital-employee-design/references/cases.md) |
 | 要访谈、写讨论稿、回放业务或准备客户沟通 | [工作模板](digital-employee-design/references/worksheets.md) |
 
-## 保存与迁移
+## 许可证
 
-这台电脑已经安装了两个 Skill，可以直接用上面的名称调用。桌面这份是独立副本，修改它不会自动更新已安装版本。
-
-分享时可以把整个「数字员工技能包」文件夹发给对方。要在另一台使用相同目录配置的电脑上安装，把 `digital-employee-discovery` 和 `digital-employee-design` 两个子文件夹并列放入 `~/.codex/skills/`，各自保留 `SKILL.md`、`agents/` 和 `references/`。若已有同名目录，先核对版本再决定是否替换。
+本仓库采用 [CC BY 4.0](LICENSE) 许可，署名请使用 GitHub 用户名 cailish-0425。
